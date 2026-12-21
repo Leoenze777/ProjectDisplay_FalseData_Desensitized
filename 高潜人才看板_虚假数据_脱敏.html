@@ -3238,7 +3238,7 @@ body.resume-open { overflow: hidden; }
 </style>
 <style>
 .demo-banner { padding: 7px 12px; background: #FFF7E6; color: #8A5A00; border-bottom: 1px solid #F5E1B8; font-size: 12px; text-align: center; }
-#adminTab { display: inline-flex !important; }
+#adminTab, #editToggle, #snapshotBtn { display: inline-flex !important; }
 </style>
 </head>
 <body>
@@ -3275,7 +3275,7 @@ body.resume-open { overflow: hidden; }
 </div>
 
 <div class="app">
-<div class="demo-banner">演示数据 · 所有人员信息已脱敏，仅用于界面展示</div>
+<div class="demo-banner">演示数据 · 已脱敏；编辑模式可体验，修改仅在本页生效</div>
 
   <header class="topbar">
     <div class="topbar-main">
@@ -3385,9 +3385,9 @@ window.HP_OFFLINE_SNAPSHOT = true;
 window.HP_SNAPSHOT_TAB = "overview";
 window.HP_SNAPSHOT_TABS = ["overview","sandbox"];
 window.HP_SNAPSHOT_AT = "2026-12-01-10-00";
-window.HP_DATA = {"meta":{"title":"高潜人才数据看板（测试）","cycle":"2026Q4","edition":"测试版本","owner":"测试数据","updatedAt":"2026-12-01 10:00","poolTotal":11,"archived":11,"pendingProfile":0,"tier1Total":6,"tier2Total":5,"statusBadges":[],"version":1,"currentQuarter":"2026Q4"},"quarters":[{"id":"2026Q4","label":"2026 Q4","short":"Q4","note":"测试季度说明","state":"current"},{"id":"2027Q1","label":"2027 Q1","short":"Q1","note":"测试季度说明","state":"future"},{"id":"2027Q2","label":"2027 Q2","short":"Q2","note":"测试季度说明","state":"future"}],"people":[{"id":"p01","employeeNo":"T001","name":"测试者1","dept":"测试部门1","group":"测试小组1","level":"P2","base":"测试城市1","manager":"测试主管1","marital":"测试状态1","status":"active","tier":1,"birth":1996,"archived":true,"poolEvents":[{"q":"2026Q4","type":"in","note":"测试记录"}],"education":[{"degree":"本科","school":"测试大学1","major":"测试专业1","region":"测试地区1"},{"degree":"硕士","school":"测试大学2","major":"测试专业2","region":"测试地区1"}],"events":[{"id":"e001","period":"2024年08月","sortKey":202408,"type":"join","title":"测试岗位1","detail":"测试履历1","line":"测试业务线1"},{"id":"e002","period":"2024年11月","sortKey":202411,"type":"transfer","title":"测试岗位2","detail":"测试履历2","line":"测试业务线2"},{"id":"e003","period":"2025年06月","sortKey":202506,"type":"transfer","title":"测试岗位3","detail":"测试履历3","line":"测试业务线3"}],"performance":[]},{"id":"p02","employeeNo":"T002","name":"测试者2","dept":"测试部门1","group":"测试小组2","level":"P2","base":"测试城市1","manager":"测试主管2","marital":"测试状态2","status":"active","tier":1,"birth":1997,"archived":true,"poolEvents":[{"q":"2026Q4","type":"in","note":"测试记录"}],"education":[{"degree":"本科","school":"测试大学3","major":"测试专业3","region":"测试地区1"},{"degree":"硕士","school":"测试大学3","major":"测试专业4","region":"测试地区1"}],"events":[{"id":"e004","period":"入职前","sortKey":0,"type":"before","title":"测试岗位4","detail":"测试履历4","line":"测试业务线4"},{"id":"e005","period":"2025年08月","sortKey":202508,"type":"join","title":"测试岗位5","detail":"测试履历5","line":"测试业务线5"},{"id":"e006","period":"2026年08月","sortKey":202608,"type":"promote","title":"测试岗位6","detail":"测试履历6","line":"测试业务线5"}],"performance":[]},{"id":"p03","employeeNo":"T003","name":"测试者3","dept":"测试部门2","group":"测试小组3","level":"P2","base":"测试城市1","manager":"测试主管3","marital":"测试状态2","status":"active","tier":1,"birth":1998,"archived":true,"poolEvents":[{"q":"2026Q4","type":"in","note":"测试记录"}],"education":[{"degree":"本科","school":"测试大学4","major":"测试专业5","region":"测试地区2"},{"degree":"硕士","school":"测试大学5","major":"测试专业6","region":"测试地区2"}],"events":[{"id":"e007","period":"入职前","sortKey":0,"type":"before","title":"测试岗位7","detail":"测试履历7","line":"测试业务线4"},{"id":"e008","period":"2025年11月","sortKey":202511,"type":"join","title":"测试岗位8","detail":"测试履历8","line":"测试业务线6"},{"id":"e009","period":"2026年07月","sortKey":202607,"type":"transfer","title":"测试岗位9","detail":"测试履历9","line":"测试业务线7"}],"performance":[]},{"id":"p04","employeeNo":"T004","name":"测试者4","dept":"测试部门2","group":"测试小组4","level":"P3-1","base":"测试城市1","manager":"测试主管4","marital":"测试状态3","status":"active","tier":1,"birth":1997,"archived":true,"poolEvents":[{"q":"2026Q4","type":"in","note":"测试记录"}],"education":[{"degree":"本科","school":"测试大学6","major":"测试专业3","region":"测试地区2"},{"degree":"硕士","school":"测试大学7","major":"测试专业7","region":"测试地区1"}],"events":[{"id":"e010","period":"2025年09月","sortKey":202509,"type":"join","title":"测试岗位10","detail":"测试履历10","line":"测试业务线8"},{"id":"e011","period":"2026年09月","sortKey":202609,"type":"promote","title":"测试岗位11","detail":"测试履历11","line":"测试业务线8"}],"performance":[]},{"id":"p05","employeeNo":"T005","name":"测试者5","dept":"测试部门3","group":"测试小组5","level":"P3-2","base":"测试城市1","manager":"测试主管5","marital":"测试状态3","status":"active","tier":1,"birth":1999,"archived":true,"poolEvents":[{"q":"2026Q4","type":"in","note":"测试记录"}],"education":[{"degree":"本科","school":"测试大学6","major":"测试专业8","region":"测试地区2"},{"degree":"硕士","school":"测试大学4","major":"测试专业9","region":"测试地区2"}],"events":[{"id":"e012","period":"入职前","sortKey":0,"type":"before","title":"测试岗位12","detail":"测试履历12","line":"测试业务线4"},{"id":"e013","period":"2026年06月","sortKey":202606,"type":"join","title":"测试岗位13","detail":"测试履历13","line":"测试业务线9"}],"performance":[]},{"id":"p06","employeeNo":"T006","name":"测试者6","dept":"测试部门4","group":"测试小组6","level":"P3-3","base":"测试城市1","manager":"测试主管6","marital":"测试状态4","status":"active","tier":1,"birth":1998,"archived":true,"poolEvents":[{"q":"2026Q4","type":"in","note":"测试记录"}],"education":[{"degree":"本科","school":"测试大学8","major":"测试专业10","region":"测试地区3"},{"degree":"硕士","school":"测试大学8","major":"测试专业10","region":"测试地区3"},{"degree":"硕士","school":"测试大学9","major":"测试专业11","region":"测试地区1"}],"events":[{"id":"e014","period":"入职前","sortKey":0,"type":"before","title":"测试岗位14","detail":"测试履历14","line":"测试业务线4"},{"id":"e015","period":"2026年08月","sortKey":202608,"type":"join","title":"测试岗位15","detail":"测试履历15","line":"测试业务线10"}],"performance":[]},{"id":"p07","employeeNo":"T007","name":"测试者7","dept":"测试部门2","group":"测试小组4","level":"P3-2","base":"测试城市1","manager":"测试主管4","marital":"测试状态2","status":"active","tier":2,"birth":1998,"archived":true,"poolEvents":[{"q":"2026Q4","type":"in","note":"测试记录"}],"education":[{"degree":"本科","school":"测试大学10","major":"测试专业12","region":"测试地区1"}],"events":[{"id":"e016","period":"2021年12月","sortKey":202112,"type":"before","title":"测试岗位16","detail":"测试履历16","line":"测试业务线4"},{"id":"e017","period":"2023年03月","sortKey":202303,"type":"join","title":"测试岗位17","detail":"测试履历17","line":"测试业务线8"}],"performance":[]},{"id":"p08","employeeNo":"T008","name":"测试者8","dept":"测试部门5","group":"测试小组7","level":"P3-2","base":"测试城市1","manager":"测试主管7","marital":"测试状态2","status":"active","tier":2,"birth":2000,"archived":true,"poolEvents":[{"q":"2026Q4","type":"in","note":"测试记录"}],"education":[{"degree":"本科","school":"测试大学11","major":"测试专业13","region":"测试地区3"},{"degree":"硕士","school":"测试大学12","major":"测试专业14","region":"测试地区4"}],"events":[{"id":"e018","period":"入职前","sortKey":0,"type":"before","title":"测试岗位18","detail":"测试履历18","line":"测试业务线4"},{"id":"e019","period":"2025年08月","sortKey":202508,"type":"join","title":"测试岗位19","detail":"测试履历19","line":"测试业务线11"},{"id":"e020","period":"2026年07月","sortKey":202607,"type":"transfer","title":"测试岗位20","detail":"测试履历20","line":"测试业务线12"}],"performance":[]},{"id":"p09","employeeNo":"T009","name":"测试者9","dept":"测试部门6","group":"测试小组8","level":"P4-1","base":"测试城市1","manager":"测试主管6","marital":"测试状态3","status":"active","tier":2,"birth":2001,"archived":true,"poolEvents":[{"q":"2026Q4","type":"in","note":"测试记录"}],"education":[{"degree":"本科","school":"测试大学13","major":"测试专业15","region":"测试地区3"},{"degree":"硕士","school":"测试大学14","major":"测试专业16","region":"测试地区3"}],"events":[{"id":"e021","period":"2026年07月","sortKey":202607,"type":"join","title":"测试岗位21","detail":"测试履历21","line":"测试业务线10"}],"performance":[]},{"id":"p10","employeeNo":"T010","name":"测试者10","dept":"测试部门3","group":"测试小组9","level":"P2","base":"测试城市1","manager":"测试主管8","marital":"测试状态3","status":"active","tier":2,"birth":1999,"archived":true,"poolEvents":[{"q":"2026Q4","type":"in","note":"测试记录"}],"education":[{"degree":"本科","school":"测试大学15","major":"测试专业17","region":"测试地区3"},{"degree":"硕士","school":"测试大学16","major":"测试专业18","region":"测试地区3"}],"events":[{"id":"e022","period":"入职前","sortKey":0,"type":"before","title":"测试岗位22","detail":"测试履历22","line":"测试业务线4"},{"id":"e023","period":"2026年04月","sortKey":202604,"type":"join","title":"测试岗位23","detail":"测试履历23","line":"测试业务线9"},{"id":"e024","period":"2026年07月","sortKey":202607,"type":"transfer","title":"测试岗位24","detail":"测试履历24","line":"测试业务线13"},{"id":"e025","period":"2026年09月","sortKey":202609,"type":"achieve","title":"测试岗位25","detail":"测试履历25","line":"测试业务线13"}],"performance":[]},{"id":"p11","employeeNo":"T011","name":"测试者11","dept":"测试部门7","group":"测试小组10","level":"P3-1","base":"测试城市1","manager":"测试主管8","marital":"测试状态4","status":"active","tier":2,"birth":2001,"archived":true,"poolEvents":[{"q":"2026Q4","type":"in","note":"测试记录"}],"education":[{"degree":"本科","school":"测试大学17","major":"测试专业19","region":"测试地区2"},{"degree":"硕士","school":"测试大学18","major":"测试专业20","region":"测试地区2"}],"events":[{"id":"e026","period":"2026年04月","sortKey":202604,"type":"join","title":"测试岗位26","detail":"测试履历26","line":"测试业务线13"},{"id":"e027","period":"2026年09月","sortKey":202609,"type":"achieve","title":"测试岗位27","detail":"测试履历27","line":"测试业务线13"}],"performance":[]}],"checklist":[],"user":{"username":"tester","employeeId":"T000","name":"测试管理员","deptLevel2":"测试事业部","deptLevel3":"测试部门","dataScope":{"type":"all","values":[]},"role":"owner","roleLabel":"测试角色","guest":false,"canViewOverview":true,"canViewProfile":true,"canEdit":false,"canEditTier":false,"canEditHistory":false,"canViewSensitive":true,"canEditSensitive":false,"canExport":false,"canViewConfig":true,"canConfig":false,"snapshot":true},"permissions":{"features":[{"key":"overview","label":"查看总览"},{"key":"profile","label":"查看人员档案"},{"key":"sensitive","label":"查看敏感字段"},{"key":"tier","label":"编辑梯队 / 进出池"},{"key":"history","label":"编辑档案内容"},{"key":"export","label":"导出名单"},{"key":"config","label":"配置权限"}],"roles":[{"key":"t1","label":"测试角色1","desc":"测试角色说明1","cells":{"overview":"read","profile":"read","sensitive":"edit","tier":"edit","history":"edit","export":"read","config":"edit"}},{"key":"t2","label":"测试角色2","desc":"测试角色说明2","cells":{"overview":"read","profile":"read","sensitive":"read","tier":"none","history":"edit","export":"read","config":"none"}},{"key":"t3","label":"测试角色3","desc":"测试角色说明3","cells":{"overview":"read","profile":"read","sensitive":"none","tier":"none","history":"read","export":"none","config":"none"}},{"key":"t4","label":"测试角色4","desc":"测试角色说明4","cells":{"overview":"read","profile":"read","sensitive":"read","tier":"none","history":"none","export":"read","config":"none"}},{"key":"t5","label":"测试角色5","desc":"测试角色说明5","cells":{"overview":"read","profile":"none","sensitive":"none","tier":"none","history":"none","export":"none","config":"none"}}]},"audit":[{"id":"test-audit-1","ts":"12-20 10:00:01","action":"调整梯队归属","actor":"测试管理员","name":"测试者1","from":"测试梯队A","to":"测试梯队B","canRestore":false},{"id":"test-audit-2","ts":"12-20 09:40:12","action":"切换盘点季度","actor":"测试管理员","name":"盘点周期","from":"2027Q1","to":"2026Q4","canRestore":false},{"id":"test-audit-3","ts":"12-19 17:20:33","action":"更新档案内容","actor":"测试管理员","name":"测试者2","from":"测试字段A","to":"测试字段B","canRestore":false},{"id":"test-audit-4","ts":"12-19 16:05:27","action":"调整梯队归属","actor":"测试管理员","name":"测试者2","from":"测试梯队B","to":"测试梯队A","canRestore":false},{"id":"test-audit-5","ts":"12-19 14:30:08","action":"维护人员备注","actor":"测试管理员","name":"测试者3","from":"测试备注A","to":"测试备注B","canRestore":false},{"id":"test-audit-6","ts":"12-18 11:12:45","action":"切换盘点季度","actor":"测试管理员","name":"盘点周期","from":"2026Q4","to":"2027Q1","canRestore":false},{"id":"test-audit-7","ts":"12-18 10:02:19","action":"调整梯队归属","actor":"测试管理员","name":"测试者3","from":"测试梯队A","to":"测试梯队B","canRestore":false},{"id":"test-audit-8","ts":"12-17 15:44:51","action":"更新档案内容","actor":"测试管理员","name":"测试者4","from":"测试字段B","to":"测试字段C","canRestore":false},{"id":"test-audit-9","ts":"12-17 09:18:06","action":"维护人员备注","actor":"测试管理员","name":"测试者4","from":"测试备注B","to":"测试备注C","canRestore":false},{"id":"test-audit-10","ts":"12-16 18:33:40","action":"调整梯队归属","actor":"测试管理员","name":"测试者5","from":"测试梯队B","to":"测试梯队A","canRestore":false}],"governance":[{"item":"测试治理事项1","status":"待推进","note":"测试说明1","owner":"测试负责人"},{"item":"测试治理事项2","status":"未形成","note":"测试说明2","owner":"测试负责人"}]};
+window.HP_DATA = {"meta":{"title":"高潜人才数据看板（测试）","cycle":"2026Q4","edition":"测试版本","owner":"测试数据","updatedAt":"2026-12-01 10:00","poolTotal":23,"archived":23,"pendingProfile":0,"tier1Total":12,"tier2Total":11,"statusBadges":[],"version":1,"currentQuarter":"2026Q4"},"quarters":[{"id":"2026Q1","label":"2026 Q1","short":"Q1","note":"测试季度说明","state":"done"},{"id":"2026Q2","label":"2026 Q2","short":"Q2","note":"测试季度说明","state":"done"},{"id":"2026Q3","label":"2026 Q3","short":"Q3","note":"测试季度说明","state":"done"},{"id":"2026Q4","label":"2026 Q4","short":"Q4","note":"测试季度说明","state":"current"},{"id":"2027Q1","label":"2027 Q1","short":"Q1","note":"测试季度说明","state":"future"},{"id":"2027Q2","label":"2027 Q2","short":"Q2","note":"测试季度说明","state":"future"}],"people":[{"id":"p01","employeeNo":"T001","name":"测试者1","dept":"测试部门1","group":"测试小组1","level":"P2","base":"测试城市1","manager":"测试主管1","marital":"测试状态1","status":"in","tier":1,"birth":1996,"archived":true,"poolEvents":[{"q":"2026Q1","type":"in","note":"测试入池"}],"education":[{"degree":"本科","school":"测试大学1","major":"测试专业1","region":"测试地区1"},{"degree":"硕士","school":"测试大学2","major":"测试专业2","region":"测试地区1"}],"events":[{"id":"e001","period":"2024年08月","sortKey":202408,"type":"join","title":"测试岗位1","detail":"测试履历1","line":"测试业务线1"},{"id":"e002","period":"2024年11月","sortKey":202411,"type":"transfer","title":"测试岗位2","detail":"测试履历2","line":"测试业务线2"},{"id":"e003","period":"2025年06月","sortKey":202506,"type":"transfer","title":"测试岗位3","detail":"测试履历3","line":"测试业务线3"}],"performance":[]},{"id":"p02","employeeNo":"T002","name":"测试者2","dept":"测试部门1","group":"测试小组2","level":"P2","base":"测试城市1","manager":"测试主管2","marital":"测试状态2","status":"in","tier":1,"birth":1997,"archived":true,"poolEvents":[{"q":"2026Q1","type":"in","note":"测试入池"}],"education":[{"degree":"本科","school":"测试大学3","major":"测试专业3","region":"测试地区1"},{"degree":"硕士","school":"测试大学3","major":"测试专业4","region":"测试地区1"}],"events":[{"id":"e004","period":"入职前","sortKey":0,"type":"before","title":"测试岗位4","detail":"测试履历4","line":"测试业务线4"},{"id":"e005","period":"2025年08月","sortKey":202508,"type":"join","title":"测试岗位5","detail":"测试履历5","line":"测试业务线5"},{"id":"e006","period":"2026年08月","sortKey":202608,"type":"promote","title":"测试岗位6","detail":"测试履历6","line":"测试业务线5"}],"performance":[]},{"id":"p03","employeeNo":"T003","name":"测试者3","dept":"测试部门2","group":"测试小组3","level":"P2","base":"测试城市1","manager":"测试主管3","marital":"测试状态2","status":"in","tier":1,"birth":1998,"archived":true,"poolEvents":[{"q":"2026Q1","type":"in","note":"测试入池"}],"education":[{"degree":"本科","school":"测试大学4","major":"测试专业5","region":"测试地区2"},{"degree":"硕士","school":"测试大学5","major":"测试专业6","region":"测试地区2"}],"events":[{"id":"e007","period":"入职前","sortKey":0,"type":"before","title":"测试岗位7","detail":"测试履历7","line":"测试业务线4"},{"id":"e008","period":"2025年11月","sortKey":202511,"type":"join","title":"测试岗位8","detail":"测试履历8","line":"测试业务线6"},{"id":"e009","period":"2026年07月","sortKey":202607,"type":"transfer","title":"测试岗位9","detail":"测试履历9","line":"测试业务线7"}],"performance":[]},{"id":"p04","employeeNo":"T004","name":"测试者4","dept":"测试部门2","group":"测试小组4","level":"P3-1","base":"测试城市1","manager":"测试主管4","marital":"测试状态3","status":"in","tier":1,"birth":1997,"archived":true,"poolEvents":[{"q":"2026Q1","type":"in","note":"测试入池"}],"education":[{"degree":"本科","school":"测试大学6","major":"测试专业3","region":"测试地区2"},{"degree":"硕士","school":"测试大学7","major":"测试专业7","region":"测试地区1"}],"events":[{"id":"e010","period":"2025年09月","sortKey":202509,"type":"join","title":"测试岗位10","detail":"测试履历10","line":"测试业务线8"},{"id":"e011","period":"2026年09月","sortKey":202609,"type":"promote","title":"测试岗位11","detail":"测试履历11","line":"测试业务线8"}],"performance":[]},{"id":"p05","employeeNo":"T005","name":"测试者5","dept":"测试部门3","group":"测试小组5","level":"P3-2","base":"测试城市1","manager":"测试主管5","marital":"测试状态3","status":"in","tier":1,"birth":1999,"archived":true,"poolEvents":[{"q":"2026Q1","type":"in","note":"测试入池"}],"education":[{"degree":"本科","school":"测试大学6","major":"测试专业8","region":"测试地区2"},{"degree":"硕士","school":"测试大学4","major":"测试专业9","region":"测试地区2"}],"events":[{"id":"e012","period":"入职前","sortKey":0,"type":"before","title":"测试岗位12","detail":"测试履历12","line":"测试业务线4"},{"id":"e013","period":"2026年06月","sortKey":202606,"type":"join","title":"测试岗位13","detail":"测试履历13","line":"测试业务线9"}],"performance":[]},{"id":"p06","employeeNo":"T006","name":"测试者6","dept":"测试部门4","group":"测试小组6","level":"P3-3","base":"测试城市1","manager":"测试主管6","marital":"测试状态4","status":"out","tier":1,"birth":1998,"archived":true,"poolEvents":[{"q":"2026Q1","type":"in","note":"测试入池"},{"q":"2026Q3","type":"out","note":"测试出池"}],"education":[{"degree":"本科","school":"测试大学8","major":"测试专业10","region":"测试地区3"},{"degree":"硕士","school":"测试大学8","major":"测试专业10","region":"测试地区3"},{"degree":"硕士","school":"测试大学9","major":"测试专业11","region":"测试地区1"}],"events":[{"id":"e014","period":"入职前","sortKey":0,"type":"before","title":"测试岗位14","detail":"测试履历14","line":"测试业务线4"},{"id":"e015","period":"2026年08月","sortKey":202608,"type":"join","title":"测试岗位15","detail":"测试履历15","line":"测试业务线10"}],"performance":[]},{"id":"p07","employeeNo":"T007","name":"测试者7","dept":"测试部门2","group":"测试小组4","level":"P3-2","base":"测试城市1","manager":"测试主管4","marital":"测试状态2","status":"out","tier":2,"birth":1998,"archived":true,"poolEvents":[{"q":"2026Q1","type":"in","note":"测试入池"},{"q":"2026Q3","type":"out","note":"测试出池"}],"education":[{"degree":"本科","school":"测试大学10","major":"测试专业12","region":"测试地区1"}],"events":[{"id":"e016","period":"2021年12月","sortKey":202112,"type":"before","title":"测试岗位16","detail":"测试履历16","line":"测试业务线4"},{"id":"e017","period":"2023年03月","sortKey":202303,"type":"join","title":"测试岗位17","detail":"测试履历17","line":"测试业务线8"}],"performance":[]},{"id":"p08","employeeNo":"T008","name":"测试者8","dept":"测试部门5","group":"测试小组7","level":"P3-2","base":"测试城市1","manager":"测试主管7","marital":"测试状态2","status":"in","tier":2,"birth":2000,"archived":true,"poolEvents":[{"q":"2026Q2","type":"in","note":"测试入池"}],"education":[{"degree":"本科","school":"测试大学11","major":"测试专业13","region":"测试地区3"},{"degree":"硕士","school":"测试大学12","major":"测试专业14","region":"测试地区4"}],"events":[{"id":"e018","period":"入职前","sortKey":0,"type":"before","title":"测试岗位18","detail":"测试履历18","line":"测试业务线4"},{"id":"e019","period":"2025年08月","sortKey":202508,"type":"join","title":"测试岗位19","detail":"测试履历19","line":"测试业务线11"},{"id":"e020","period":"2026年07月","sortKey":202607,"type":"transfer","title":"测试岗位20","detail":"测试履历20","line":"测试业务线12"}],"performance":[]},{"id":"p09","employeeNo":"T009","name":"测试者9","dept":"测试部门6","group":"测试小组8","level":"P4-1","base":"测试城市1","manager":"测试主管6","marital":"测试状态3","status":"in","tier":2,"birth":2001,"archived":true,"poolEvents":[{"q":"2026Q2","type":"in","note":"测试入池"}],"education":[{"degree":"本科","school":"测试大学13","major":"测试专业15","region":"测试地区3"},{"degree":"硕士","school":"测试大学14","major":"测试专业16","region":"测试地区3"}],"events":[{"id":"e021","period":"2026年07月","sortKey":202607,"type":"join","title":"测试岗位21","detail":"测试履历21","line":"测试业务线10"}],"performance":[]},{"id":"p10","employeeNo":"T010","name":"测试者10","dept":"测试部门3","group":"测试小组9","level":"P2","base":"测试城市1","manager":"测试主管8","marital":"测试状态3","status":"in","tier":2,"birth":1999,"archived":true,"poolEvents":[{"q":"2026Q2","type":"in","note":"测试入池"}],"education":[{"degree":"本科","school":"测试大学15","major":"测试专业17","region":"测试地区3"},{"degree":"硕士","school":"测试大学16","major":"测试专业18","region":"测试地区3"}],"events":[{"id":"e022","period":"入职前","sortKey":0,"type":"before","title":"测试岗位22","detail":"测试履历22","line":"测试业务线4"},{"id":"e023","period":"2026年04月","sortKey":202604,"type":"join","title":"测试岗位23","detail":"测试履历23","line":"测试业务线9"},{"id":"e024","period":"2026年07月","sortKey":202607,"type":"transfer","title":"测试岗位24","detail":"测试履历24","line":"测试业务线13"},{"id":"e025","period":"2026年09月","sortKey":202609,"type":"achieve","title":"测试岗位25","detail":"测试履历25","line":"测试业务线13"}],"performance":[]},{"id":"p11","employeeNo":"T011","name":"测试者11","dept":"测试部门7","group":"测试小组10","level":"P3-1","base":"测试城市1","manager":"测试主管8","marital":"测试状态4","status":"out","tier":2,"birth":2001,"archived":true,"poolEvents":[{"q":"2026Q2","type":"in","note":"测试入池"},{"q":"2026Q4","type":"out","note":"测试出池"}],"education":[{"degree":"本科","school":"测试大学17","major":"测试专业19","region":"测试地区2"},{"degree":"硕士","school":"测试大学18","major":"测试专业20","region":"测试地区2"}],"events":[{"id":"e026","period":"2026年04月","sortKey":202604,"type":"join","title":"测试岗位26","detail":"测试履历26","line":"测试业务线13"},{"id":"e027","period":"2026年09月","sortKey":202609,"type":"achieve","title":"测试岗位27","detail":"测试履历27","line":"测试业务线13"}],"performance":[]},{"id":"demo-p12","employeeNo":"T012","name":"测试者12","dept":"测试部门1","group":"测试小组1","level":"P2","base":"测试城市1","manager":"测试主管1","marital":"测试状态1","status":"out","tier":1,"birth":1997,"archived":true,"note":"测试备注","poolEvents":[{"q":"2026Q2","type":"in","note":"测试入池"},{"q":"2026Q4","type":"out","note":"测试出池"}],"education":[{"degree":"本科","school":"测试大学1","major":"测试专业1","region":"测试地区1"},{"degree":"硕士","school":"测试大学4","major":"测试专业6","region":"测试地区1"}],"events":[{"id":"demo-e12-1","period":"2022.03-2023.06","sortKey":"2022.03","type":"join","title":"测试岗位12","detail":"测试履历12","line":"测试业务线1"},{"id":"demo-e12-2","period":"2023.07-2025.01","sortKey":"2023.07","type":"promote","title":"测试岗位13","detail":"测试履历13","line":"测试业务线2"}],"performance":[]},{"id":"demo-p13","employeeNo":"T013","name":"测试者13","dept":"测试部门2","group":"测试小组2","level":"P3-1","base":"测试城市1","manager":"测试主管2","marital":"测试状态2","status":"in","tier":2,"birth":1998,"archived":true,"note":"测试备注","poolEvents":[{"q":"2026Q3","type":"in","note":"测试入池"}],"education":[{"degree":"本科","school":"测试大学2","major":"测试专业2","region":"测试地区2"},{"degree":"硕士","school":"测试大学5","major":"测试专业7","region":"测试地区2"}],"events":[{"id":"demo-e13-1","period":"2022.03-2023.06","sortKey":"2022.03","type":"join","title":"测试岗位13","detail":"测试履历13","line":"测试业务线2"},{"id":"demo-e13-2","period":"2023.07-2025.01","sortKey":"2023.07","type":"promote","title":"测试岗位14","detail":"测试履历14","line":"测试业务线3"}],"performance":[]},{"id":"demo-p14","employeeNo":"T014","name":"测试者14","dept":"测试部门3","group":"测试小组3","level":"P3-2","base":"测试城市1","manager":"测试主管3","marital":"测试状态3","status":"in","tier":1,"birth":1999,"archived":true,"note":"测试备注","poolEvents":[{"q":"2026Q3","type":"in","note":"测试入池"}],"education":[{"degree":"本科","school":"测试大学3","major":"测试专业3","region":"测试地区3"},{"degree":"硕士","school":"测试大学6","major":"测试专业8","region":"测试地区3"}],"events":[{"id":"demo-e14-1","period":"2022.03-2023.06","sortKey":"2022.03","type":"join","title":"测试岗位14","detail":"测试履历14","line":"测试业务线3"},{"id":"demo-e14-2","period":"2023.07-2025.01","sortKey":"2023.07","type":"promote","title":"测试岗位15","detail":"测试履历15","line":"测试业务线4"}],"performance":[]},{"id":"demo-p15","employeeNo":"T015","name":"测试者15","dept":"测试部门4","group":"测试小组4","level":"P3-3","base":"测试城市1","manager":"测试主管4","marital":"测试状态4","status":"in","tier":2,"birth":2000,"archived":true,"note":"测试备注","poolEvents":[{"q":"2026Q3","type":"in","note":"测试入池"}],"education":[{"degree":"本科","school":"测试大学4","major":"测试专业4","region":"测试地区4"},{"degree":"硕士","school":"测试大学7","major":"测试专业9","region":"测试地区4"}],"events":[{"id":"demo-e15-1","period":"2022.03-2023.06","sortKey":"2022.03","type":"join","title":"测试岗位15","detail":"测试履历15","line":"测试业务线4"},{"id":"demo-e15-2","period":"2023.07-2025.01","sortKey":"2023.07","type":"promote","title":"测试岗位16","detail":"测试履历16","line":"测试业务线5"}],"performance":[]},{"id":"demo-p16","employeeNo":"T016","name":"测试者16","dept":"测试部门5","group":"测试小组5","level":"P4-1","base":"测试城市1","manager":"测试主管5","marital":"测试状态1","status":"out","tier":1,"birth":2001,"archived":true,"note":"测试备注","poolEvents":[{"q":"2026Q3","type":"in","note":"测试入池"},{"q":"2026Q4","type":"out","note":"测试出池"}],"education":[{"degree":"本科","school":"测试大学5","major":"测试专业5","region":"测试地区1"},{"degree":"硕士","school":"测试大学8","major":"测试专业10","region":"测试地区1"}],"events":[{"id":"demo-e16-1","period":"2022.03-2023.06","sortKey":"2022.03","type":"join","title":"测试岗位16","detail":"测试履历16","line":"测试业务线5"},{"id":"demo-e16-2","period":"2023.07-2025.01","sortKey":"2023.07","type":"promote","title":"测试岗位17","detail":"测试履历17","line":"测试业务线6"}],"performance":[]},{"id":"demo-p17","employeeNo":"T017","name":"测试者17","dept":"测试部门6","group":"测试小组6","level":"P2","base":"测试城市1","manager":"测试主管6","marital":"测试状态2","status":"in","tier":2,"birth":2002,"archived":true,"note":"测试备注","poolEvents":[{"q":"2026Q4","type":"in","note":"测试入池"}],"education":[{"degree":"本科","school":"测试大学6","major":"测试专业6","region":"测试地区2"},{"degree":"硕士","school":"测试大学9","major":"测试专业11","region":"测试地区2"}],"events":[{"id":"demo-e17-1","period":"2022.03-2023.06","sortKey":"2022.03","type":"join","title":"测试岗位17","detail":"测试履历17","line":"测试业务线6"},{"id":"demo-e17-2","period":"2023.07-2025.01","sortKey":"2023.07","type":"promote","title":"测试岗位18","detail":"测试履历18","line":"测试业务线1"}],"performance":[]},{"id":"demo-p18","employeeNo":"T018","name":"测试者18","dept":"测试部门7","group":"测试小组7","level":"P3-1","base":"测试城市1","manager":"测试主管7","marital":"测试状态3","status":"in","tier":1,"birth":1997,"archived":true,"note":"测试备注","poolEvents":[{"q":"2026Q4","type":"in","note":"测试入池"}],"education":[{"degree":"本科","school":"测试大学7","major":"测试专业7","region":"测试地区3"},{"degree":"硕士","school":"测试大学10","major":"测试专业12","region":"测试地区3"}],"events":[{"id":"demo-e18-1","period":"2022.03-2023.06","sortKey":"2022.03","type":"join","title":"测试岗位18","detail":"测试履历18","line":"测试业务线1"},{"id":"demo-e18-2","period":"2023.07-2025.01","sortKey":"2023.07","type":"promote","title":"测试岗位19","detail":"测试履历19","line":"测试业务线2"}],"performance":[]},{"id":"demo-p19","employeeNo":"T019","name":"测试者19","dept":"测试部门1","group":"测试小组8","level":"P3-2","base":"测试城市1","manager":"测试主管8","marital":"测试状态4","status":"in","tier":2,"birth":1998,"archived":true,"note":"测试备注","poolEvents":[{"q":"2026Q4","type":"in","note":"测试入池"}],"education":[{"degree":"本科","school":"测试大学8","major":"测试专业8","region":"测试地区4"},{"degree":"硕士","school":"测试大学11","major":"测试专业13","region":"测试地区4"}],"events":[{"id":"demo-e19-1","period":"2022.03-2023.06","sortKey":"2022.03","type":"join","title":"测试岗位19","detail":"测试履历19","line":"测试业务线2"},{"id":"demo-e19-2","period":"2023.07-2025.01","sortKey":"2023.07","type":"promote","title":"测试岗位20","detail":"测试履历20","line":"测试业务线3"}],"performance":[]},{"id":"demo-p20","employeeNo":"T020","name":"测试者20","dept":"测试部门2","group":"测试小组9","level":"P3-3","base":"测试城市1","manager":"测试主管1","marital":"测试状态1","status":"in","tier":1,"birth":1999,"archived":true,"note":"测试备注","poolEvents":[{"q":"2026Q4","type":"in","note":"测试入池"}],"education":[{"degree":"本科","school":"测试大学9","major":"测试专业9","region":"测试地区1"},{"degree":"硕士","school":"测试大学12","major":"测试专业14","region":"测试地区1"}],"events":[{"id":"demo-e20-1","period":"2022.03-2023.06","sortKey":"2022.03","type":"join","title":"测试岗位20","detail":"测试履历20","line":"测试业务线3"},{"id":"demo-e20-2","period":"2023.07-2025.01","sortKey":"2023.07","type":"promote","title":"测试岗位21","detail":"测试履历21","line":"测试业务线4"}],"performance":[]},{"id":"demo-p21","employeeNo":"T021","name":"测试者21","dept":"测试部门3","group":"测试小组10","level":"P4-1","base":"测试城市1","manager":"测试主管2","marital":"测试状态2","status":"in","tier":2,"birth":2000,"archived":true,"note":"测试备注","poolEvents":[{"q":"2026Q4","type":"in","note":"测试入池"}],"education":[{"degree":"本科","school":"测试大学10","major":"测试专业10","region":"测试地区2"},{"degree":"硕士","school":"测试大学13","major":"测试专业15","region":"测试地区2"}],"events":[{"id":"demo-e21-1","period":"2022.03-2023.06","sortKey":"2022.03","type":"join","title":"测试岗位21","detail":"测试履历21","line":"测试业务线4"},{"id":"demo-e21-2","period":"2023.07-2025.01","sortKey":"2023.07","type":"promote","title":"测试岗位22","detail":"测试履历22","line":"测试业务线5"}],"performance":[]},{"id":"demo-p22","employeeNo":"T022","name":"测试者22","dept":"测试部门4","group":"测试小组1","level":"P2","base":"测试城市1","manager":"测试主管3","marital":"测试状态3","status":"in","tier":1,"birth":2001,"archived":true,"note":"测试备注","poolEvents":[{"q":"2026Q1","type":"in","note":"测试入池"},{"q":"2026Q2","type":"out","note":"测试出池"},{"q":"2026Q3","type":"in","note":"测试入池"}],"education":[{"degree":"本科","school":"测试大学11","major":"测试专业11","region":"测试地区3"},{"degree":"硕士","school":"测试大学14","major":"测试专业16","region":"测试地区3"}],"events":[{"id":"demo-e22-1","period":"2022.03-2023.06","sortKey":"2022.03","type":"join","title":"测试岗位22","detail":"测试履历22","line":"测试业务线5"},{"id":"demo-e22-2","period":"2023.07-2025.01","sortKey":"2023.07","type":"promote","title":"测试岗位23","detail":"测试履历23","line":"测试业务线6"}],"performance":[]},{"id":"demo-p23","employeeNo":"T023","name":"测试者23","dept":"测试部门5","group":"测试小组2","level":"P3-1","base":"测试城市1","manager":"测试主管4","marital":"测试状态4","status":"in","tier":2,"birth":2002,"archived":true,"note":"测试备注","poolEvents":[{"q":"2026Q2","type":"in","note":"测试入池"},{"q":"2026Q3","type":"out","note":"测试出池"},{"q":"2026Q4","type":"in","note":"测试入池"}],"education":[{"degree":"本科","school":"测试大学12","major":"测试专业12","region":"测试地区4"},{"degree":"硕士","school":"测试大学15","major":"测试专业17","region":"测试地区4"}],"events":[{"id":"demo-e23-1","period":"2022.03-2023.06","sortKey":"2022.03","type":"join","title":"测试岗位23","detail":"测试履历23","line":"测试业务线6"},{"id":"demo-e23-2","period":"2023.07-2025.01","sortKey":"2023.07","type":"promote","title":"测试岗位24","detail":"测试履历24","line":"测试业务线1"}],"performance":[]}],"checklist":[],"user":{"username":"tester","employeeId":"T000","name":"测试管理员","deptLevel2":"测试事业部","deptLevel3":"测试部门","dataScope":{"type":"all","values":[]},"role":"owner","roleLabel":"测试角色","guest":false,"canViewOverview":true,"canViewProfile":true,"canEdit":true,"canEditTier":true,"canEditHistory":true,"canViewSensitive":true,"canEditSensitive":false,"canExport":true,"canViewConfig":true,"canConfig":false,"snapshot":true},"permissions":{"features":[{"key":"overview","label":"查看总览"},{"key":"profile","label":"查看人员档案"},{"key":"sensitive","label":"查看敏感字段"},{"key":"tier","label":"编辑梯队 / 进出池"},{"key":"history","label":"编辑档案内容"},{"key":"export","label":"导出名单"},{"key":"config","label":"配置权限"}],"roles":[{"key":"t1","label":"测试角色1","desc":"测试角色说明1","cells":{"overview":"read","profile":"read","sensitive":"edit","tier":"edit","history":"edit","export":"read","config":"edit"}},{"key":"t2","label":"测试角色2","desc":"测试角色说明2","cells":{"overview":"read","profile":"read","sensitive":"read","tier":"none","history":"edit","export":"read","config":"none"}},{"key":"t3","label":"测试角色3","desc":"测试角色说明3","cells":{"overview":"read","profile":"read","sensitive":"none","tier":"none","history":"read","export":"none","config":"none"}},{"key":"t4","label":"测试角色4","desc":"测试角色说明4","cells":{"overview":"read","profile":"read","sensitive":"read","tier":"none","history":"none","export":"read","config":"none"}},{"key":"t5","label":"测试角色5","desc":"测试角色说明5","cells":{"overview":"read","profile":"none","sensitive":"none","tier":"none","history":"none","export":"none","config":"none"}}]},"audit":[{"id":"test-audit-1","ts":"12-20 10:00:01","action":"调整梯队归属","actor":"测试管理员","name":"测试者1","from":"测试梯队A","to":"测试梯队B","canRestore":false},{"id":"test-audit-2","ts":"12-20 09:40:12","action":"切换盘点季度","actor":"测试管理员","name":"盘点周期","from":"2027Q1","to":"2026Q4","canRestore":false},{"id":"test-audit-3","ts":"12-19 17:20:33","action":"更新档案内容","actor":"测试管理员","name":"测试者2","from":"测试字段A","to":"测试字段B","canRestore":false},{"id":"test-audit-4","ts":"12-19 16:05:27","action":"调整梯队归属","actor":"测试管理员","name":"测试者2","from":"测试梯队B","to":"测试梯队A","canRestore":false},{"id":"test-audit-5","ts":"12-19 14:30:08","action":"维护人员备注","actor":"测试管理员","name":"测试者3","from":"测试备注A","to":"测试备注B","canRestore":false},{"id":"test-audit-6","ts":"12-18 11:12:45","action":"切换盘点季度","actor":"测试管理员","name":"盘点周期","from":"2026Q4","to":"2027Q1","canRestore":false},{"id":"test-audit-7","ts":"12-18 10:02:19","action":"调整梯队归属","actor":"测试管理员","name":"测试者3","from":"测试梯队A","to":"测试梯队B","canRestore":false},{"id":"test-audit-8","ts":"12-17 15:44:51","action":"更新档案内容","actor":"测试管理员","name":"测试者4","from":"测试字段B","to":"测试字段C","canRestore":false},{"id":"test-audit-9","ts":"12-17 09:18:06","action":"维护人员备注","actor":"测试管理员","name":"测试者4","from":"测试备注B","to":"测试备注C","canRestore":false},{"id":"test-audit-10","ts":"12-16 18:33:40","action":"调整梯队归属","actor":"测试管理员","name":"测试者5","from":"测试梯队B","to":"测试梯队A","canRestore":false},{"id":"test-audit-11","ts":"12-16 16:10:22","action":"更新档案内容","actor":"测试管理员","name":"测试者6","from":"测试字段C","to":"测试字段D","canRestore":false},{"id":"test-audit-12","ts":"12-16 11:05:14","action":"调整梯队归属","actor":"测试管理员","name":"测试者7","from":"测试梯队A","to":"测试梯队B","canRestore":false},{"id":"test-audit-13","ts":"12-15 17:42:09","action":"维护人员备注","actor":"测试管理员","name":"测试者8","from":"测试备注C","to":"测试备注D","canRestore":false},{"id":"test-audit-14","ts":"12-15 15:20:36","action":"更新档案内容","actor":"测试管理员","name":"测试者9","from":"测试字段D","to":"测试字段E","canRestore":false},{"id":"test-audit-15","ts":"12-15 10:08:51","action":"调整梯队归属","actor":"测试管理员","name":"测试者10","from":"测试梯队B","to":"测试梯队A","canRestore":false},{"id":"test-audit-16","ts":"12-14 16:55:27","action":"切换盘点季度","actor":"测试管理员","name":"盘点周期","from":"2027Q1","to":"2026Q4","canRestore":false}],"governance":[{"item":"测试治理事项1","status":"待推进","note":"测试说明1","owner":"测试负责人"},{"item":"测试治理事项2","status":"未形成","note":"测试说明2","owner":"测试负责人"},{"item":"测试治理事项3","status":"待推进","note":"测试说明3","owner":"测试负责人"},{"item":"测试治理事项4","status":"已形成","note":"测试说明4","owner":"测试负责人"}]};
 </script>
-<script>window.HP_SNAPSHOT_ADMIN_USERS = [{"username":"tester01","employeeId":"T101","name":"测试账号1","deptLevel2":"测试事业部","deptLevel3":"测试部门1","role":"t1","dataScope":{"type":"all","values":[]},"status":"active"},{"username":"tester02","employeeId":"T102","name":"测试账号2","deptLevel2":"测试事业部","deptLevel3":"测试部门2","role":"t2","dataScope":{"type":"all","values":[]},"status":"active"},{"username":"tester03","employeeId":"T103","name":"测试账号3","deptLevel2":"测试事业部","deptLevel3":"测试部门3","role":"t3","dataScope":{"type":"all","values":[]},"status":"active"},{"username":"tester04","employeeId":"T104","name":"测试账号4","deptLevel2":"测试事业部","deptLevel3":"测试部门4","role":"t4","dataScope":{"type":"all","values":[]},"status":"active"}];</script>
+<script>window.HP_SNAPSHOT_ADMIN_USERS = [{"username":"tester01","employeeId":"T101","name":"测试账号1","deptLevel2":"测试事业部","deptLevel3":"测试部门1","role":"t1","dataScope":{"type":"all","values":[]},"status":"active"},{"username":"tester02","employeeId":"T102","name":"测试账号2","deptLevel2":"测试事业部","deptLevel3":"测试部门2","role":"t2","dataScope":{"type":"all","values":[]},"status":"active"},{"username":"tester03","employeeId":"T103","name":"测试账号3","deptLevel2":"测试事业部","deptLevel3":"测试部门3","role":"t3","dataScope":{"type":"all","values":[]},"status":"active"},{"username":"tester04","employeeId":"T104","name":"测试账号4","deptLevel2":"测试事业部","deptLevel3":"测试部门4","role":"t4","dataScope":{"type":"all","values":[]},"status":"active"},{"username":"tester05","employeeId":"T105","name":"测试账号5","deptLevel2":"测试事业部","deptLevel3":"测试部门5","role":"t5","dataScope":{"type":"all","values":[]},"status":"active"},{"username":"tester06","employeeId":"T106","name":"测试账号6","deptLevel2":"测试事业部","deptLevel3":"测试部门6","role":"t1","dataScope":{"type":"all","values":[]},"status":"active"},{"username":"tester07","employeeId":"T107","name":"测试账号7","deptLevel2":"测试事业部","deptLevel3":"测试部门7","role":"t2","dataScope":{"type":"all","values":[]},"status":"active"},{"username":"tester08","employeeId":"T108","name":"测试账号8","deptLevel2":"测试事业部","deptLevel3":"测试部门1","role":"t3","dataScope":{"type":"all","values":[]},"status":"active"}];</script>
 <script data-src="org-tree.js">
 "use strict";
 var OrgTreeCore;
@@ -5417,7 +5417,7 @@ var OrgTreeCore;
     var departments = [], departmentMap = {};
     activePeople().forEach(function (p) {
       var deptName = p.dept || "待补充";
-      var groupName = p.group || "测试小组1";
+      var groupName = p.group || "部门直属";
       if (!departmentMap[deptName]) {
         departmentMap[deptName] = { name: deptName, groups: [], groupMap: {} };
         departments.push(departmentMap[deptName]);
@@ -5775,7 +5775,7 @@ var OrgTreeCore;
     mount.innerHTML =
       '<div class="career-head">' + tierTag(p.tier) +
         '<h3>' + esc(p.name) + "</h3>" +
-        '<span class="sub">' + esc(p.dept) + (p.group && p.group !== "测试小组1" ? " · " + esc(p.group) : "") + "</span>" +
+        '<span class="sub">' + esc(p.dept) + (p.group && p.group !== "部门直属" ? " · " + esc(p.group) : "") + "</span>" +
         (canEditHistory ? '<button class="vtl-add" id="careerAddEventBtn" title="新增一条履历">＋ 新增</button>' : "") +
       "</div>" +
       '<div class="career-meta">' +
@@ -6010,10 +6010,12 @@ var OrgTreeCore;
       "</select>" +
       '<input type="search" id="kwInput" placeholder="搜索姓名 / 院校 / 专业 / 部门" />';
     if (canOperate && NET.user.canEditTier) {
-      html += '<button class="btn-primary" id="topAddPersonBtn">+ 新增高潜</button>' +
-        '<button class="btn-primary-soft" id="topImportBtn" title="从 CSV / Excel 批量导入入池名单">批量导入</button>';
+      html += '<button class="btn-primary" id="topAddPersonBtn">+ 新增高潜</button>';
+      if (!window.HP_OFFLINE_SNAPSHOT) {
+        html += '<button class="btn-primary-soft" id="topImportBtn" title="从 CSV / Excel 批量导入入池名单">批量导入</button>';
+      }
     }
-    if (canOperate && NET.user.canEditTier && NET.user.canEditHistory) {
+    if (canOperate && NET.user.canEditTier && NET.user.canEditHistory && !window.HP_OFFLINE_SNAPSHOT) {
       html += '<button class="btn-primary-soft" id="topAiImportBtn" title="AI 解析履历与绩效，人工复查后更新混合快照">AI 智能导入</button>';
     }
     if (canExport) {
@@ -6163,7 +6165,7 @@ var OrgTreeCore;
         (isOut ? '<span class="out-tag">已出池</span>' : "") +
         '<span class="pc-slot">' + esc(p.level) + "</span></div>" +
         '<div class="pc-name">' + esc(p.name) + "</div>" +
-        '<div class="pc-dept">' + esc(p.dept) + (p.group !== "测试小组1" ? " · " + esc(p.group) : "") + "</div>" +
+        '<div class="pc-dept">' + esc(p.dept) + (p.group !== "部门直属" ? " · " + esc(p.group) : "") + "</div>" +
         '<div class="pc-facts">' + facts + "</div>" +
         '<div class="pc-foot"><span>' + p.events.length + " 条履历 · " +
         (isOut ? (outEv ? esc(outEv.q) + " 出池" : "已出池") : "入池 " + esc((firstPoolEvent(p) ? firstPoolEvent(p).q : currentQuarter()))) +
@@ -6554,7 +6556,7 @@ var OrgTreeCore;
       inner.innerHTML =
         '<div class="dr-head"><span class="tier-tag t' + p.tier + '">T' + p.tier + "</span>" +
         '<span class="dr-name">' + esc(p.name) + "</span></div>" +
-        '<div class="dr-sub">' + esc(p.dept) + (p.group !== "测试小组1" ? " · " + esc(p.group) : "") +
+        '<div class="dr-sub">' + esc(p.dept) + (p.group !== "部门直属" ? " · " + esc(p.group) : "") +
         " · " + esc(p.level) + " · base " + esc(p.base) + "</div>" +
 
         '<div class="dr-block"><h4>基础信息</h4><dl class="kv">' +
@@ -7755,7 +7757,6 @@ var OrgTreeCore;
   }
 
   function openSnapshotDialog() {
-    if (window.HP_OFFLINE_SNAPSHOT) return;
     if (!NET.online) { toast("未连接服务端，无法导出"); return; }
     if (!NET.user || !NET.user.canExport) { toast("当前账号没有导出权限"); return; }
     var options = [];
@@ -7795,7 +7796,66 @@ var OrgTreeCore;
     });
   }
 
+  /* 离线演示页再导出一份 HTML：把当前编辑后的状态写回新文件。 */
+  function exportOfflineSnapshot(tab, tabs) {
+    try {
+      var clone = document.documentElement.cloneNode(true);
+      var scripts = Array.prototype.slice.call(clone.querySelectorAll("script"));
+      var dataScript = null;
+      scripts.forEach(function (s) {
+        if (!dataScript && s.textContent.indexOf("window.HP_DATA =") >= 0) dataScript = s;
+      });
+      if (!dataScript) throw new Error("找不到内嵌数据");
+      var stateCopy = JSON.parse(JSON.stringify(D));
+      stateCopy.user = Object.assign({}, stateCopy.user, {
+        canViewOverview: tabs.indexOf("overview") >= 0,
+        canViewProfile: tabs.indexOf("sandbox") >= 0,
+        canViewConfig: false,
+        canConfig: false,
+        canExport: true,
+        canEdit: true,
+        canEditTier: true,
+        canEditHistory: true
+      });
+      var now = new Date();
+      var pad2 = function (n) { return n < 10 ? "0" + n : String(n); };
+      var stamp = now.getFullYear() + pad2(now.getMonth() + 1) + pad2(now.getDate()) + pad2(now.getHours()) + pad2(now.getMinutes());
+      dataScript.textContent =
+        "window.HP_OFFLINE_SNAPSHOT = true;\n" +
+        "window.HP_SNAPSHOT_TAB = " + JSON.stringify(tab) + ";\n" +
+        "window.HP_SNAPSHOT_TABS = " + JSON.stringify(tabs) + ";\n" +
+        "window.HP_SNAPSHOT_AT = " + JSON.stringify(stamp) + ";\n" +
+        "window.HP_DATA = " + JSON.stringify(stateCopy) + ";\n";
+
+      var maskEl = clone.querySelector("#modalMask"); if (maskEl) maskEl.classList.remove("show");
+      var boxEl = clone.querySelector("#modalBox"); if (boxEl) boxEl.innerHTML = "";
+      var resumeEl = clone.querySelector("#resumeModalMask"); if (resumeEl) resumeEl.classList.remove("show");
+      var drawerEl = clone.querySelector("#drawer"); if (drawerEl) drawerEl.setAttribute("aria-hidden", "true");
+      var toastWrapEl = clone.querySelector("#toastWrap"); if (toastWrapEl) toastWrapEl.innerHTML = "";
+      var shadeEl = clone.querySelector("#mask"); if (shadeEl) shadeEl.classList.remove("show");
+
+      var html = "<!DOCTYPE html>\n" + clone.outerHTML;
+      var blob = new Blob([html], { type: "text/html;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "高潜人才看板_演示快照_" + stamp + ".html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      toast("已导出当前演示快照");
+    } catch (e) {
+      toast("导出失败：" + e.message);
+    }
+  }
+
   function downloadSnapshot(tab, tabs, done) {
+    if (window.HP_OFFLINE_SNAPSHOT) {
+      exportOfflineSnapshot(tab, tabs);
+      if (done) done();
+      return;
+    }
     var query = new URLSearchParams({ tab: tab, tabs: tabs.join(",") });
     apiFetch("/api/export/snapshot.html?" + query.toString(), { cache: "no-store", credentials: "same-origin" })
       .then(function (r) {
@@ -7826,15 +7886,160 @@ var OrgTreeCore;
       .then(function () { if (done) done(); });
   }
 
-  function patch(ops) {
-    /* 离线 HTML 快照：允许本地切换季度，其余写操作一律拒绝。 */
-    if (window.HP_OFFLINE_SNAPSHOT) {
-      if (Array.isArray(ops) && ops.length === 1 && ops[0] && ops[0].type === "setQuarter") {
-        if (D && D.meta) D.meta.currentQuarter = ops[0].id;
-        renderAll();
-        return Promise.resolve({ state: D, logs: [] });
+  /* ---------------- 演示快照：本地编辑（仅当前页面生效） ---------------- */
+  function snapshotPerson(id) {
+    return ((D && D.people) || []).filter(function (p) { return p.id === id; })[0] || null;
+  }
+  function snapshotAudit(action, name, from, to) {
+    if (!D) return;
+    D.audit = D.audit || [];
+    var now = new Date();
+    var pad = function (n) { return n < 10 ? "0" + n : String(n); };
+    D.audit.unshift({
+      id: "demo-" + now.getTime(),
+      ts: pad(now.getMonth() + 1) + "-" + pad(now.getDate()) + " " + pad(now.getHours()) + ":" + pad(now.getMinutes()),
+      actor: (NET.user && NET.user.name) || "测试管理员",
+      action: action,
+      name: name,
+      from: from,
+      to: to,
+      canRestore: false
+    });
+  }
+  function localSnapshotPatch(ops) {
+    var changed = false;
+    (ops || []).forEach(function (op) {
+      if (!op || !op.type) return;
+      if (op.type === "setQuarter") {
+        if (D && D.meta) D.meta.currentQuarter = op.id;
+        changed = true;
+        return;
       }
-      toast("离线 HTML 快照为只读，不能修改");
+      var p = op.id ? snapshotPerson(op.id) : null;
+      if (op.type === "setTier" && p) {
+        snapshotAudit("调整梯队归属", p.name, "T" + (p.tier || "—"), "T" + op.tier);
+        p.tier = op.tier;
+        changed = true;
+        return;
+      }
+      if (op.type === "setNote" && p) {
+        snapshotAudit("维护人员备注", p.name, "旧备注", "新备注");
+        p.note = op.value;
+        changed = true;
+        return;
+      }
+      if (op.type === "updatePerson" && p) {
+        Object.assign(p, op.payload || {});
+        snapshotAudit("更新档案内容", p.name, "旧资料", "新资料");
+        changed = true;
+        return;
+      }
+      if (op.type === "updateEducation" && p) {
+        p.education = p.education || [];
+        var eduIndex = Number(op.educationIndex);
+        p.education[eduIndex] = Object.assign({}, p.education[eduIndex], op.payload || {});
+        changed = true;
+        return;
+      }
+      if (op.type === "addEvent" && p) {
+        var ev = op.payload || {};
+        p.events = p.events || [];
+        p.events.push({
+          id: "demo-e" + Date.now() + "-" + p.events.length,
+          period: ev.period || "",
+          sortKey: ev.period || "",
+          type: ev.type || "other",
+          title: ev.title || "测试岗位",
+          detail: ev.detail || "",
+          line: ev.line || ""
+        });
+        snapshotAudit("新增履历", p.name, "—", ev.title || "测试岗位");
+        changed = true;
+        return;
+      }
+      if (op.type === "updateEvent" && p) {
+        (p.events || []).forEach(function (e) { if (e.id === op.eventId) Object.assign(e, op.payload || {}); });
+        changed = true;
+        return;
+      }
+      if (op.type === "deleteEvent" && p) {
+        p.events = (p.events || []).filter(function (e) { return e.id !== op.eventId; });
+        changed = true;
+        return;
+      }
+      if (op.type === "removePerson" && p) {
+        p.status = "out";
+        p.poolEvents = p.poolEvents || [];
+        p.poolEvents.push({ q: currentQuarter(), type: "out", note: op.reason || "测试出池" });
+        snapshotAudit("调整梯队归属", p.name, "在池", "出池");
+        changed = true;
+        return;
+      }
+      if (op.type === "restorePerson" && p) {
+        p.status = "in";
+        p.archived = true;
+        p.poolEvents = p.poolEvents || [];
+        p.poolEvents.push({ q: currentQuarter(), type: "in", note: op.reason || "测试入池" });
+        snapshotAudit("调整梯队归属", p.name, "出池", "在池");
+        changed = true;
+        return;
+      }
+      if (op.type === "deletePerson" && p) {
+        D.people = (D.people || []).filter(function (x) { return x.id !== p.id; });
+        snapshotAudit("删除人才档案", p.name, "档案存在", "已删除");
+        changed = true;
+        return;
+      }
+      if (op.type === "addPerson" && op.payload) {
+        var pl = op.payload;
+        var next = ((D.people || []).length + 1);
+        var person = {
+          id: "demo-p" + Date.now(),
+          employeeNo: pl.employeeNo || ("T" + String(next).padStart(3, "0")),
+          name: pl.name || ("测试者" + next),
+          dept: pl.dept || "测试部门",
+          group: pl.group || "",
+          level: pl.level || "P3-2",
+          base: pl.base || "测试城市",
+          manager: pl.manager || "",
+          marital: pl.marital || "",
+          status: pl.statusText === "已出池" ? "out" : "in",
+          tier: Number(pl.tier) === 2 ? 2 : 1,
+          birth: pl.birth === undefined ? null : pl.birth,
+          archived: true,
+          note: pl.note || "",
+          poolEvents: [{ q: currentQuarter(), type: pl.statusText === "已出池" ? "out" : "in", note: "" }],
+          education: (pl.education || []).map(function (e) {
+            return { degree: e.degree || "", school: e.school || "", major: e.major || "", region: "" };
+          }),
+          events: (pl.events || []).map(function (e, i) {
+            return { id: "demo-e" + Date.now() + "-" + i, period: e.period || "", sortKey: e.period || "", type: e.type || "other", title: e.title || "测试岗位", detail: "", line: "" };
+          }),
+          performance: []
+        };
+        D.people = D.people || [];
+        D.people.push(person);
+        snapshotAudit("新增人员", person.name, "—", "已入池");
+        changed = true;
+      }
+    });
+    if (!changed) return null;
+    if (D && D.meta) {
+      D.meta.poolTotal = (D.people || []).filter(function (p) { return p.archived; }).length;
+      D.meta.tier1Total = (D.people || []).filter(function (p) { return p.tier === 1; }).length;
+      D.meta.tier2Total = (D.people || []).filter(function (p) { return p.tier === 2; }).length;
+    }
+    renderAll();
+    toast("演示模式：修改仅在本页面生效，刷新后恢复");
+    return { state: D, logs: [] };
+  }
+
+  function patch(ops) {
+    /* 离线 HTML 快照：编辑模式在本地生效，不写回服务端。 */
+    if (window.HP_OFFLINE_SNAPSHOT) {
+      var local = localSnapshotPatch(ops);
+      if (local) return Promise.resolve(local);
+      toast("演示快照：该操作暂未启用");
       return Promise.reject(new Error("offline_readonly"));
     }
     return apiFetch("/api/patch", {
@@ -8064,8 +8269,13 @@ var OrgTreeCore;
   }
 
   function paintSync() {
+    if (window.HP_OFFLINE_SNAPSHOT) {
+      setSync("down", NET.editMode ? "演示快照 · 可编辑（仅本页）" : "演示快照 · 只读");
+      setPresence(null);
+      return;
+    }
     if (!NET.online) {
-      setSync("off", window.HP_OFFLINE_SNAPSHOT ? "演示快照 · 只读" : "离线只读（未连接服务）");
+      setSync("off", "离线只读（未连接服务）");
       setPresence(null);
     }
   }
@@ -8283,7 +8493,7 @@ var OrgTreeCore;
     if (btn) btn.style.display = canAnyEdit ? "" : "none";
     var snapBtn = $("#snapshotBtn");
     if (snapBtn) {
-      var canSnapshot = NET.user && NET.user.canExport && NET.online && !window.HP_OFFLINE_SNAPSHOT;
+      var canSnapshot = NET.user && NET.user.canExport && NET.online;
       snapBtn.hidden = !canSnapshot;
     }
   }
@@ -8474,7 +8684,7 @@ var OrgTreeCore;
     if (window.HP_OFFLINE_SNAPSHOT) {
       var snapGate = $("#loginGate");
       if (snapGate) snapGate.classList.add("hidden");
-      NET.online = false;
+      NET.online = true;
       NET.user = (window.HP_DATA && window.HP_DATA.user) || null;
       D = window.HP_DATA || null;
       ADMIN.users = window.HP_SNAPSHOT_ADMIN_USERS || [];
@@ -8488,7 +8698,7 @@ var OrgTreeCore;
       if (state.tab === "sandbox" && !NET.user.canViewProfile) state.tab = "overview";
       paintUser();
       renderAll();
-      setSync("off", "演示快照 · 只读");
+      setSync("off", "离线快照 · 只读");
       setPresence(null);
       return;
     }

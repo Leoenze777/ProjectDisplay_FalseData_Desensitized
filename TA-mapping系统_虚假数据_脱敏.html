@@ -1368,6 +1368,7 @@ body { background: var(--background); color: var(--text); }
           <span class="sync-sep">|</span>
           <span id="presence-text">离线示例</span>
           <div class="snapshot-control"><span class="snapshot-label">数据周期</span><div id="global-snapshot"></div></div>
+          <button id="export-html-button" class="export-html-btn" type="button" title="导出当前示例的离线 HTML 快照" hidden>导出 HTML 快照</button>
           <button id="edit-toggle" class="edit-toggle" type="button">编辑模式</button>
           <button id="current-user" class="user-chip" type="button" title="点击修改密码"></button>
           </div>
@@ -1803,6 +1804,148 @@ window.__MappingDemoConclusions__ = [{"snapshotId":"2026H2","conclusion":{"text"
     return Promise.resolve({ state: next });
   };
 })();
+
+(function () {
+  'use strict';
+
+  window.MappingDemoShell = null;
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!window.MappingDemoShell) {
+      window.MappingDemoShell = '<!doctype html>\n' + document.documentElement.outerHTML;
+    }
+  });
+
+  function inlineJson(value) {
+    return JSON.stringify(value === undefined ? null : value)
+      .replace(/</g, '\\u003c')
+      .replace(new RegExp(String.fromCharCode(0x2028), 'g'), '\\u2028')
+      .replace(new RegExp(String.fromCharCode(0x2029), 'g'), '\\u2029');
+  }
+
+  function replaceAssignment(source, marker, value) {
+    var start = source.indexOf(marker);
+    if (start < 0) throw new Error('导出模板缺少数据锚点：' + marker.trim());
+    var valueStart = start + marker.length;
+    var end = source.indexOf(';\n', valueStart);
+    if (end < 0) throw new Error('导出模板数据段不完整：' + marker.trim());
+    return source.slice(0, valueStart) + value + source.slice(end);
+  }
+
+  window.__MappingDemoBuildExportHtml__ = function (options) {
+    options = options || {};
+    var shell = window.MappingDemoShell;
+    if (!shell) throw new Error('导出模板尚未准备完成，请稍后重试');
+    if (!window.__TA_STATE__) throw new Error('当前没有可导出的数据');
+    var out = shell;
+
+    out = replaceAssignment(out, 'window.__TA_STATE__ = ', inlineJson(window.__TA_STATE__));
+    out = replaceAssignment(out, 'window.__MappingDemoConclusions__ = ', inlineJson(window.__MappingDemoConclusions__ || []));
+    out = replaceAssignment(out, 'window.MappingInitialFilters = ', inlineJson(options.filters || {}));
+
+    var panels = Array.isArray(options.panels) && options.panels.length ? options.panels.slice() : null;
+    if (!panels) {
+      var match = /window\.MappingExportPanels = (\[[^\n]*\]);/.exec(shell);
+      try { panels = match ? JSON.parse(match[1]) : []; } catch { panels = []; }
+    }
+    out = replaceAssignment(out, 'window.MappingExportPanels = ', JSON.stringify(panels));
+    var panel = options.panel && panels.indexOf(options.panel) >= 0 ? options.panel : (panels[0] || 'overview');
+    out = replaceAssignment(out, 'window.MappingInitialPanel = ', JSON.stringify(panel));
+
+    var protoTag = '<script data-module="prototype-data.js">';
+    // 导出运行时自身的字符串里也含有该标签文本，必须从首个内联脚本（bootstrap）闭合后再查找真实的数据脚本。
+    var offlinePos = out.indexOf('window.MappingOffline');
+    var bootstrapClose = out.indexOf('<\/script>', offlinePos);
+    var protoStart = out.indexOf(protoTag, bootstrapClose >= 0 ? bootstrapClose + 9 : 0);
+    if (protoStart >= 0 && window.MappingPrototypeData) {
+      var contentStart = protoStart + protoTag.length;
+      var contentEnd = out.indexOf('<\/script>', contentStart);
+      if (contentEnd >= 0) {
+        var protoCode = '/* Desensitized demo data for showcase. */\nwindow.MappingPrototypeData = ' + inlineJson(window.MappingPrototypeData) + ';';
+        out = out.slice(0, contentStart) + protoCode + out.slice(contentEnd);
+      }
+    }
+    return out;
+  };
+
+  window.__MappingDemoExportHtml__ = function (options) {
+    try {
+      var html = window.__MappingDemoBuildExportHtml__(options || {});
+      var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var link = document.createElement('a');
+      var stamp = new Date().toISOString().replace(/[:T]/g, '-').slice(0, 16);
+      link.href = url;
+      link.download = 'ta-mapping-demo-snapshot-' + stamp + '.html';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      if (window.MappingApp && window.MappingApp.showToast) window.MappingApp.showToast('已导出 HTML 快照');
+    } catch (error) {
+      if (window.MappingApp && window.MappingApp.showToast) window.MappingApp.showToast(error.message || '导出失败', true);
+      else alert(error.message || '导出失败');
+    }
+  };
+})();
+
+
+window.__MappingOfflineExport__ = function () {
+  try {
+    var clone = document.documentElement.cloneNode(true);
+    var scripts = Array.prototype.slice.call(clone.querySelectorAll('script'));
+    var stateScript = null;
+    scripts.forEach(function (s) {
+      if (!stateScript && s.textContent.indexOf('window.__TA_STATE__ =') >= 0) stateScript = s;
+    });
+    if (!stateScript) throw new Error('找不到内嵌状态');
+    var text = stateScript.textContent;
+    var marker = 'window.__TA_STATE__ =';
+    var at = text.indexOf(marker);
+    var start = text.indexOf('{', at);
+    var depth = 0, inStr = false, esc = false, end = -1;
+    for (var i = start; i < text.length; i += 1) {
+      var ch = text.charAt(i);
+      if (inStr) {
+        if (esc) esc = false;
+        else if (ch === '\\') esc = true;
+        else if (ch === '"') inStr = false;
+        continue;
+      }
+      if (ch === '"') { inStr = true; continue; }
+      if (ch === '{') depth += 1;
+      else if (ch === '}') {
+        depth -= 1;
+        if (depth === 0) { end = i; break; }
+      }
+    }
+    if (end < 0) throw new Error('状态解析失败');
+    var payload = JSON.stringify(window.__TA_STATE__).replace(/</g, '\\u003c');
+    stateScript.textContent = text.slice(0, start) + payload + text.slice(end + 1);
+
+    var toastEl = clone.querySelector('#toast'); if (toastEl) toastEl.textContent = '';
+    var modalEl = clone.querySelector('#modal-root'); if (modalEl) modalEl.innerHTML = '';
+    var drawerEl = clone.querySelector('#drawer-root'); if (drawerEl) drawerEl.innerHTML = '';
+
+    var now = new Date();
+    var pad = function (n) { return n < 10 ? '0' + n : String(n); };
+    var stamp = now.getFullYear() + pad(now.getMonth() + 1) + pad(now.getDate()) + pad(now.getHours()) + pad(now.getMinutes());
+    var html = '<!DOCTYPE html>\n' + clone.outerHTML;
+    var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'TA-mapping_演示快照_' + stamp + '.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    var status = document.getElementById('sync-status');
+    if (status) status.textContent = '已导出演示快照';
+  } catch (e) {
+    var el = document.getElementById('toast');
+    if (el) { el.textContent = '导出失败：' + e.message; el.classList.add('show'); }
+  }
+};
 
 window.MappingApi = {
   createApi: () => ({
@@ -14045,7 +14188,7 @@ window.MappingLevelMappingData = {"source":"https://www.duibiao.info/","sourceFi
       updateShell();
       closeOverlays();
       render();
-      showToast('已保存并同步');
+      showToast(window.MappingOffline ? '已保存（演示模式，仅本页生效）' : '已保存并同步');
       return result;
     } catch (error) {
       if (error.status === 409) {
@@ -14091,10 +14234,7 @@ window.MappingLevelMappingData = {"source":"https://www.duibiao.info/","sourceFi
 
   // 导出当前账号可见的整个系统：先选择要包含的页签，再固化为只读离线快照。
   function exportDashboardHtml() {
-    if (window.MappingOffline) {
-      showToast('当前已经是离线 HTML 快照');
-      return;
-    }
+    if (window.MappingOffline) { window.__MappingOfflineExport__(); return; }
     if (!state || !utils.readable(state.capabilities, 'export')) {
       showToast('当前账号没有导出权限', true);
       return;
@@ -14106,7 +14246,7 @@ window.MappingLevelMappingData = {"source":"https://www.duibiao.info/","sourceFi
     }
     const choices = panels.map((item) => `<label class="export-panel-option"><input type="checkbox" name="export-panel" value="${utils.escapeHtml(item.id)}" checked>${utils.escapeHtml(item.label)}</label>`).join('');
     openModal('导出 HTML 快照', `<form id="export-html-form" class="form-grid">
-      <p class="muted span-two">选择要包含在离线快照中的页面；这里只列出当前账号可见的页面，快照为只读。</p>
+      <p class="muted span-two">选择要包含在离线快照中的页面；快照会固化当前数据、筛选条件与页面状态，可离线打开查看。</p>
       <div class="span-two export-panel-options">${choices}</div>
       <div class="form-actions span-two"><button type="button" class="button button-quiet" data-close-overlay>取消</button><button type="submit" class="button button-primary">导出</button></div>
     </form>`);
@@ -14125,6 +14265,10 @@ window.MappingLevelMappingData = {"source":"https://www.duibiao.info/","sourceFi
         filters: JSON.stringify(filters),
       });
       closeOverlays();
+      if (window.MappingOffline) {
+        window.__MappingDemoExportHtml__({ panel, panels: selected, filters, prototype: window.MappingPrototype ? '1' : '0' });
+        return;
+      }
       downloadFile(`/api/export/dashboard-html?${query.toString()}`);
     });
   }
